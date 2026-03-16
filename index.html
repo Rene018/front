@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CampusLands — Inventario</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- LOGIN SCREEN -->
+<div id="loginScreen" class="login-screen">
+  <div class="login-card">
+    <div class="login-badge">CL</div>
+    <h1 class="login-title">CampusLands</h1>
+    <p class="login-sub">Sistema de Inventario</p>
+    <div class="mb-3">
+      <label class="form-label label-mono">Email</label>
+      <input type="email" id="loginEmail" class="form-control input-custom" placeholder="admin@campuslands.com"/>
+    </div>
+    <div class="mb-4">
+      <label class="form-label label-mono">Contraseña</label>
+      <input type="password" id="loginPassword" class="form-control input-custom" placeholder="••••••••"/>
+    </div>
+    <button class="btn btn-accent w-100" onclick="login()">Ingresar →</button>
+    <div id="loginError" class="alert-inline mt-3 d-none">Credenciales inválidas</div>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="appScreen" class="d-none">
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar">
+    <div class="sidebar-brand">
+      <span class="brand-badge">CL</span>
+      <span class="brand-name">Campus<br><strong>Lands</strong></span>
+    </div>
+    <ul class="sidebar-nav">
+      <li><a href="#" class="nav-link-custom active" onclick="showSection('usuarios')"><span class="nav-icon">👤</span> Usuarios</a></li>
+      <li><a href="#" class="nav-link-custom" onclick="showSection('productos')"><span class="nav-icon">📦</span> Productos</a></li>
+      <li><a href="#" class="nav-link-custom" onclick="showSection('bodegas')"><span class="nav-icon">🏭</span> Bodegas</a></li>
+      <li><a href="#" class="nav-link-custom" onclick="showSection('movimientos')"><span class="nav-icon">🔄</span> Movimientos</a></li>
+      <li><a href="#" class="nav-link-custom" onclick="showSection('auditoria')"><span class="nav-icon">🔍</span> Auditoría</a></li>
+    </ul>
+    <div class="sidebar-footer">
+      <button class="btn btn-logout" onclick="logout()">← Salir</button>
+    </div>
+  </nav>
+
+  <!-- CONTENT -->
+  <main class="main-content">
+
+    <!-- HEADER -->
+    <header class="top-header">
+      <div>
+        <h2 class="section-title" id="sectionTitle">Usuarios</h2>
+        <p class="section-sub" id="sectionSub">Gestión de usuarios del sistema</p>
+      </div>
+      <div class="header-actions">
+        <span class="token-badge" id="userBadge">—</span>
+        <button class="btn btn-accent" id="btnNuevo" onclick="openCreateModal()">+ Nuevo</button>
+      </div>
+    </header>
+
+    <!-- ALERT -->
+    <div id="globalAlert" class="global-alert d-none"></div>
+
+    <!-- TABLE AREA -->
+    <div class="table-wrapper">
+      <div id="tableLoader" class="loader-wrap d-none">
+        <div class="loader-dot"></div><div class="loader-dot"></div><div class="loader-dot"></div>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-custom" id="dataTable">
+          <thead id="tableHead"></thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- MODAL -->
+<div class="modal fade" id="mainModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content modal-custom">
+      <div class="modal-header modal-header-custom">
+        <h5 class="modal-title" id="modalTitle">—</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-footer modal-footer-custom">
+        <button class="btn btn-ghost" data-bs-dismiss="modal">Cancelar</button>
+        <button class="btn btn-accent" id="modalSaveBtn" onclick="saveModal()">Guardar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONFIRM DELETE MODAL -->
+<div class="modal fade" id="deleteModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered modal-sm">
+    <div class="modal-content modal-custom">
+      <div class="modal-body text-center p-4">
+        <div class="delete-icon">⚠</div>
+        <p class="mt-3 mb-1 fw-bold">¿Eliminar registro?</p>
+        <p class="text-muted small">Esta acción no se puede deshacer.</p>
+      </div>
+      <div class="modal-footer modal-footer-custom justify-content-center">
+        <button class="btn btn-ghost" data-bs-dismiss="modal">No</button>
+        <button class="btn btn-danger-custom" id="confirmDeleteBtn">Sí, eliminar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
